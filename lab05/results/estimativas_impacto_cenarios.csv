@@ -1,0 +1,10 @@
+tipo_cenario,cenario_id,descricao,parametro_escala,unidade_escala,ram_adicional_media_gib,ram_adicional_ic95_inf_gib,ram_adicional_ic95_sup_gib,ram_adicional_pico_medio_gib,processos_os_adicionais,custo_equiv_rds_t4g_usd_mes,custo_equiv_rds_m6i_usd_mes,custo_equiv_rds_t4g_usd_ano,custo_equiv_rds_m6i_usd_ano,demanda_tps_por_instancia,perda_vazao_tx_hora
+escala_frota_memoria,frota_1,1 instância (aplicação única / monolito pequeno),1.0,instancias,0.0394,0.0314,0.0474,0.0399,3.0,0.46,0.64,5.56,7.68,,
+escala_frota_memoria,frota_10,10 instâncias (pequena empresa / dev + prod),10.0,instancias,0.394,0.3139,0.4741,0.399,30.0,4.63,6.4,55.56,76.79,,
+escala_frota_memoria,frota_50,50 instâncias (médio porte / microsserviços),50.0,instancias,1.9702,1.5696,2.3707,1.9952,150.0,23.15,32.0,277.79,383.94,,
+escala_frota_memoria,frota_250,250 instâncias (fintech / SaaS multi-serviço),250.0,instancias,9.8508,7.848,11.8535,9.9762,750.0,115.75,159.98,1388.96,1919.72,,
+escala_frota_memoria,frota_1000,1.000 instâncias (grande plataforma / DBaaS),1000.0,instancias,39.403,31.392,47.4142,39.9047,3000.0,462.99,639.91,5555.83,7678.86,,
+regime_utilizacao_tps,carga_10pct,Operação típica baixa (10% da capacidade PG17),10.0,pct_capacidade_pg17,,,,,,,,,,282.05,0.0
+regime_utilizacao_tps,carga_30pct,Operação comercial moderada (30% da capacidade PG17),30.0,pct_capacidade_pg17,,,,,,,,,,846.14,0.0
+regime_utilizacao_tps,carga_70pct,Pico operacional saudável com folga (70% da capacidade PG17),70.0,pct_capacidade_pg17,,,,,,,,,,1974.33,0.0
+regime_utilizacao_tps,carga_100pct_saturacao,Saturação contínua no limite do banco (100% da capacidade),100.0,pct_capacidade_pg17,,,,,,,,,,2820.48,-172325.5
