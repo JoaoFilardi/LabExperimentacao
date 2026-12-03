@@ -10,18 +10,18 @@
 
 ## 1. Verificação dos Dados Validados Recebidos
 
-A análise foi conduzida integralmente sobre os artefatos validados produzidos na Issue `#66` ([execucao_validacao_coleta.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/execucao_validacao_coleta.md)), respeitando o fluxo definido em [planejamento_analise_estatistica.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_analise_estatistica.md):
+A análise foi conduzida integralmente sobre os artefatos validados produzidos na Issue `#66` ([execucao_validacao_coleta.md](execucao_validacao_coleta.md)), respeitando o fluxo definido em [planejamento_analise_estatistica.md](planejamento_analise_estatistica.md):
 
-- **Fonte tabular principal:** [benchmark_validado.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/processed/benchmark_validado.csv) — `60` execuções válidas (`30` no **PostgreSQL 17.12** e `30` no **PostgreSQL 18.7**), com `0` valores ausentes, `0` transações falhas e balanceamento temporal exato de blocos ABBA (`índice médio = 6,5` em ambas as versões).
-- **Série temporal de recursos:** [resource_timeseries_validado.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/processed/resource_timeseries_validado.csv) — `459` amostras de ~`1 s` vinculadas às `60` rodadas válidas.
-- **Auditoria prévia confirmada:** [relatorio_validacao.json](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/processed/relatorio_validacao.json) (`"aprovado": true`, `0` erros).
-- **Script reproduzível:** [analise_estatistica.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/analise_estatistica.py), com saída estruturada em [resumo_analise_estatistica.json](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/resumo_analise_estatistica.json).
+- **Fonte tabular principal:** [benchmark_validado.csv](data/processed/benchmark_validado.csv) — `60` execuções válidas (`30` no **PostgreSQL 17.12** e `30` no **PostgreSQL 18.7**), com `0` valores ausentes, `0` transações falhas e balanceamento temporal exato de blocos ABBA (`índice médio = 6,5` em ambas as versões).
+- **Série temporal de recursos:** [resource_timeseries_validado.csv](data/processed/resource_timeseries_validado.csv) — `459` amostras de ~`1 s` vinculadas às `60` rodadas válidas.
+- **Auditoria prévia confirmada:** [relatorio_validacao.json](data/processed/relatorio_validacao.json) (`"aprovado": true`, `0` erros).
+- **Script reproduzível:** [analise_estatistica.py](src/analise_estatistica.py), com saída estruturada em [resumo_analise_estatistica.json](results/resumo_analise_estatistica.json).
 
 ---
 
 ## 2. Análise Estatística Descritiva
 
-Todas as quatro métricas dependentes estão em **escala de razão** (possuem zero absoluto e permitem razões proporcionais). A tabela abaixo sintetiza as medidas descritivas para $n = 30$ repetições por versão ([estatisticas_descritivas.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/estatisticas_descritivas.csv)):
+Todas as quatro métricas dependentes estão em **escala de razão** (possuem zero absoluto e permitem razões proporcionais). A tabela abaixo sintetiza as medidas descritivas para $n = 30$ repetições por versão ([estatisticas_descritivas.csv](results/estatisticas_descritivas.csv)):
 
 | RQ | Métrica | Versão | $n$ | Média | Mediana | DP | CV (%) | Mín | Máx | IQR | P95 |
 | :-: | :--- | :---: | :-: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ Todas as quatro métricas dependentes estão em **escala de razão** (possuem ze
 
 ## 3. Verificação de Pressupostos e Testes de Hipótese
 
-Seguindo exatamente a árvore de decisão da Seção 5.2 de [planejamento_analise_estatistica.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_analise_estatistica.md), testou-se a normalidade com **Shapiro-Wilk** ($\alpha = 0{,}05$) e a homogeneidade de variâncias com **Levene** ($\alpha = 0{,}05$) antes da escolha de cada teste inferencial:
+Seguindo exatamente a árvore de decisão da Seção 5.2 de [planejamento_analise_estatistica.md](planejamento_analise_estatistica.md), testou-se a normalidade com **Shapiro-Wilk** ($\alpha = 0{,}05$) e a homogeneidade de variâncias com **Levene** ($\alpha = 0{,}05$) antes da escolha de cada teste inferencial:
 
 ### 3.1 Pressupostos por métrica
 
@@ -56,14 +56,14 @@ Seguindo exatamente a árvore de decisão da Seção 5.2 de [planejamento_analis
 
 ### 3.2 Correlação entre métricas e decisão sobre múltiplas comparações
 
-A matriz de correlação de **Spearman** ([correlacoes_metricas.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/correlacoes_metricas.csv)) revelou:
+A matriz de correlação de **Spearman** ([correlacoes_metricas.csv](results/correlacoes_metricas.csv)) revelou:
 - `latencia_media_ms` × `tps`: **$\rho = -0{,}9997$** (correlação negativa quase perfeita, esperada pela relação inversa entre tempo de transação e vazão sob concorrência fixa).
 - `cpu_media_pct` × `memoria_media_mib`: **$\rho = +0{,}4155$** (correlação moderada positiva).
 - `memoria_media_mib` × `latencia_media_ms`: **$\rho = +0{,}2754$** / × `tps`: **$\rho = -0{,}2744$**.
 
 Como as métricas não são independentes entre si, aplicou-se a **correção conservadora de Bonferroni** para 4 testes ($\alpha_{\text{ajustado}} = 0{,}05 / 4 = 0{,}0125$; $p_{\text{bonf}} = \min(4p,\, 1{,}0)$), reportando ambos os critérios para total transparência.
 
-### 3.3 Resultados dos testes de hipótese e tamanho do efeito ([testes_hipotese_efeito.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/testes_hipotese_efeito.csv))
+### 3.3 Resultados dos testes de hipótese e tamanho do efeito ([testes_hipotese_efeito.csv](results/testes_hipotese_efeito.csv))
 
 | RQ | Hipótese Testada | Teste Bilateral | Estatística | $p$-valor bruto | $p$-valor Bonferroni | Rejeita $H_0$ ($\alpha_{\text{adj}} = 0{,}0125$)? | Dif. PG18 vs PG17 (Média / Mediana) | Tamanho do Efeito |
 | :-: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -78,7 +78,7 @@ Como as métricas não são independentes entre si, aplicou-se a **correção co
 
 ## 4. Análise de Sensibilidade (Sem Outliers e Pareamento por Semente)
 
-Conforme previsto na validação não destrutiva da Issue `#66`, verificou-se se a exclusão temporária dos outliers IQR ou a consideração do pareamento por `random_seed` (`4201..4230`) alteraria as conclusões ([analise_sensibilidade_outliers.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/analise_sensibilidade_outliers.csv)):
+Conforme previsto na validação não destrutiva da Issue `#66`, verificou-se se a exclusão temporária dos outliers IQR ou a consideração do pareamento por `random_seed` (`4201..4230`) alteraria as conclusões ([analise_sensibilidade_outliers.csv](results/analise_sensibilidade_outliers.csv)):
 
 | Métrica | Outliers IQR removidos | Resultado sem outliers (independente) | Teste pareado por `random_seed` (todos os dados) | Estabilidade da conclusão |
 | :--- | :---: | :--- | :--- | :--- |
@@ -91,14 +91,14 @@ Conforme previsto na validação não destrutiva da Issue `#66`, verificou-se se
 
 ## 5. Visualizações Revisadas
 
-Todos os gráficos seguem o checklist da Seção 7.4 de [planejamento_analise_estatistica.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_analise_estatistica.md) (eixos rotulados com unidades, paleta acessível azul `#0072B2` × laranja `#D55E00`, indicação de $n = 30$ e eixo vertical partindo de zero nos gráficos de barras e séries temporais):
+Todos os gráficos seguem o checklist da Seção 7.4 de [planejamento_analise_estatistica.md](planejamento_analise_estatistica.md) (eixos rotulados com unidades, paleta acessível azul `#0072B2` × laranja `#D55E00`, indicação de $n = 30$ e eixo vertical partindo de zero nos gráficos de barras e séries temporais):
 
-1. **[01_boxplots_strip_metricas.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/01_boxplots_strip_metricas.png)** — Boxplots com pontos individuais: evidencia a sobreposição moderada entre PG17 e PG18 em Latência, TPS e CPU, e a **separação nítida de ~40 MiB em Memória RSS**.
-2. **[02_histogramas_metricas.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/02_histogramas_metricas.png)** — Histogramas sobrepostos: mostram distribuições unimodais próximas à normal em Latência/TPS e assimetria à esquerda em CPU/Memória devido a poucos pontos na cauda inferior.
-3. **[03_qqplots_metricas.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/03_qqplots_metricas.png)** — Q-Q plots: confirmam boa aderência linear para Latência ($R^2 = 0{,}957$ e $0{,}930$) e TPS ($R^2 = 0{,}964$ e $0{,}945$), enquanto CPU ($R^2 = 0{,}801$ e $0{,}885$) e Memória ($R^2 = 0{,}686$ e $0{,}733$) desviam na cauda inferior, justificando Mann-Whitney U.
-4. **[04_barras_medias_dp.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/04_barras_medias_dp.png)** — Barras de média ± DP com eixo iniciado em zero: mostra visualmente que, em escala absoluta, as diferenças de Latência, TPS e CPU são sutis, ao passo que a elevação de Memória no PG18 se destaca.
-5. **[05_diferenca_percentual.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/05_diferenca_percentual.png)** — Síntese das diferenças percentuais de PG18 sobre PG17 com indicação da significância estatística.
-6. **[06_serie_temporal_recursos.png](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/graficos/06_serie_temporal_recursos.png)** — Série temporal agregada (`1` a `10 s`, mediana + faixa Q25–Q75): revela que a CPU acompanha trajetória praticamente indistinguível entre versões (~`450%`–`525%`), enquanto o **consumo de memória RSS do PG18 permanece ~`35–45 MiB` acima do PG17 do segundo `1` ao segundo `10`**, com crescimento paralelo de preenchimento de *buffers*.
+1. **[01_boxplots_strip_metricas.png](results/graficos/01_boxplots_strip_metricas.png)** — Boxplots com pontos individuais: evidencia a sobreposição moderada entre PG17 e PG18 em Latência, TPS e CPU, e a **separação nítida de ~40 MiB em Memória RSS**.
+2. **[02_histogramas_metricas.png](results/graficos/02_histogramas_metricas.png)** — Histogramas sobrepostos: mostram distribuições unimodais próximas à normal em Latência/TPS e assimetria à esquerda em CPU/Memória devido a poucos pontos na cauda inferior.
+3. **[03_qqplots_metricas.png](results/graficos/03_qqplots_metricas.png)** — Q-Q plots: confirmam boa aderência linear para Latência ($R^2 = 0{,}957$ e $0{,}930$) e TPS ($R^2 = 0{,}964$ e $0{,}945$), enquanto CPU ($R^2 = 0{,}801$ e $0{,}885$) e Memória ($R^2 = 0{,}686$ e $0{,}733$) desviam na cauda inferior, justificando Mann-Whitney U.
+4. **[04_barras_medias_dp.png](results/graficos/04_barras_medias_dp.png)** — Barras de média ± DP com eixo iniciado em zero: mostra visualmente que, em escala absoluta, as diferenças de Latência, TPS e CPU são sutis, ao passo que a elevação de Memória no PG18 se destaca.
+5. **[05_diferenca_percentual.png](results/graficos/05_diferenca_percentual.png)** — Síntese das diferenças percentuais de PG18 sobre PG17 com indicação da significância estatística.
+6. **[06_serie_temporal_recursos.png](results/graficos/06_serie_temporal_recursos.png)** — Série temporal agregada (`1` a `10 s`, mediana + faixa Q25–Q75): revela que a CPU acompanha trajetória praticamente indistinguível entre versões (~`450%`–`525%`), enquanto o **consumo de memória RSS do PG18 permanece ~`35–45 MiB` acima do PG17 do segundo `1` ao segundo `10`**, com crescimento paralelo de preenchimento de *buffers*.
 
 ---
 
@@ -113,7 +113,7 @@ Todos os gráficos seguem o checklist da Seção 7.4 de [planejamento_analise_es
 
 ### 6.2 Explicação técnica dos padrões observados (auditoria `pg_settings`)
 
-Cruzando os dados estatísticos com a auditoria de `pg_settings` registrada em [execucao_validacao_coleta.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/execucao_validacao_coleta.md), dois fatores arquiteturais padrão *out-of-the-box* do PostgreSQL 18 explicam diretamente os achados:
+Cruzando os dados estatísticos com a auditoria de `pg_settings` registrada em [execucao_validacao_coleta.md](execucao_validacao_coleta.md), dois fatores arquiteturais padrão *out-of-the-box* do PostgreSQL 18 explicam diretamente os achados:
 
 1. **`data_checksums = on` por padrão no PostgreSQL 18** (`off` no PG17): a verificação e o cálculo de checksums em todas as páginas de dados aumentam a integridade contra corrupção silenciosa, porém introduzem sobrecarga leve e esperada em operações transacionais de leitura/escrita — coerente com a diferença discreta de **~1,7%** em latência e TPS.
 2. **Subsistema nativo de I/O Assíncrono (`io_method = worker`, `io_workers = 3`) e maior `shared_memory_size` (`286 MB` vs `279 MB`):** o PG18 inicia **3 processos *background workers* adicionais** para AIO e estruturas compartilhadas extras (também visível na coluna `num_processos_pg` das séries temporais: tipicamente `17–18` processos no PG18 vs `14–15` no PG17). Em uma base pequena (`scale 10`, ~150 MB) que cabe dentro de `shared_buffers = 256MB` e cache do sistema operacional no Windows, o ganho potencial do AIO não se manifesta, restando apenas o custo fixo de memória dos processos adicionais (`+40 MiB`) e a coordenação de workers.
@@ -129,7 +129,7 @@ Olhar isoladamente para TPS (`-1,70%`) e Memória (`+8,13%`) levaria à conclus�
 | Critério da Issue `#68` | Status | Evidência |
 | :--- | :---: | :--- |
 | Dados validados recebidos e verificados | ✅ | Seção 1 (`60` execuções + `459` amostras verificadas via `verify_validated_inputs()`). |
-| Análise estatística descritiva concluída | ✅ | Seção 2 + [estatisticas_descritivas.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/results/estatisticas_descritivas.csv). |
+| Análise estatística descritiva concluída | ✅ | Seção 2 + [estatisticas_descritivas.csv](results/estatisticas_descritivas.csv). |
 | Testes estatísticos aplicados | ✅ | Seção 3 (Shapiro-Wilk, Levene, Teste t de Student, Mann-Whitney U, Bonferroni e sensibilidade). |
 | Tamanho do efeito calculado | ✅ | Seção 3.3 (`d de Cohen` em Latência/TPS; `r rank-biserial` em CPU/Memória; diferença %). |
 | Gráficos e visualizações revisados | ✅ | Seção 5 (6 gráficos em `lab05/results/graficos/`). |

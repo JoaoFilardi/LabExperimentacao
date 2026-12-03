@@ -12,11 +12,11 @@
 
 Este documento consolida a preparação da infraestrutura, a seleção das ferramentas de instrumentação, a definição operacional das métricas coletadas, os procedimentos de armazenamento e versionamento, os cuidados éticos e o roteiro de coleta piloto para o experimento **PostgreSQL 17 × PostgreSQL 18**, em alinhamento estrito com:
 
-- [contextualizacao_lab05_postgresql.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/contextualizacao_lab05_postgresql.md)
-- [planejamento_metodologico.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_metodologico.md) *(Issue `#63`)*
-- [planejamento_analise_estatistica.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_analise_estatistica.md) *(Issue `#65`)*
+- [contextualizacao_lab05_postgresql.md](contextualizacao_lab05_postgresql.md)
+- [planejamento_metodologico.md](planejamento_metodologico.md) *(Issue `#63`)*
+- [planejamento_analise_estatistica.md](planejamento_analise_estatistica.md) *(Issue `#65`)*
 
-> **Integração com o repositório:** durante o avanço do projeto, a equipe já integrou os scripts principais de automação e validação ([executar_coleta.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/executar_coleta.py) e [validar_dados.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/validar_dados.py)). Para evitar duplicação de código e preservar intactos os dados da Sprint 2, a preparação da Issue `#64` reutiliza esses módulos e adiciona a infraestrutura Docker prevista ([docker-compose.yml](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/docker-compose.yml)) e o orquestrador isolado de piloto ([coleta_piloto.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/coleta_piloto.py)).
+> **Integração com o repositório:** durante o avanço do projeto, a equipe já integrou os scripts principais de automação e validação ([executar_coleta.py](src/executar_coleta.py) e [validar_dados.py](src/validar_dados.py)). Para evitar duplicação de código e preservar intactos os dados da Sprint 2, a preparação da Issue `#64` reutiliza esses módulos e adiciona a infraestrutura Docker prevista ([docker-compose.yml](docker/docker-compose.yml)) e o orquestrador isolado de piloto ([coleta_piloto.py](src/coleta_piloto.py)).
 
 ---
 
@@ -27,7 +27,7 @@ Este documento consolida a preparação da infraestrutura, a seleção das ferra
 | **Sistema operacional** | Windows 11 (com Docker Desktop + WSL2) ou ambiente com binários oficiais portáteis do PostgreSQL | Hospedar isoladamente as instâncias PostgreSQL 17 e 18 e executar o orquestrador Python. |
 | **Motor de containers** | Docker Desktop + Docker Compose v2 (`docker compose`) | Executar `postgres:17.12-bookworm` e `postgres:18.7-bookworm` com limites idênticos de CPU/memória e volumes separados. |
 | **Runtime Python** | Python `>= 3.11` (testado no projeto com `3.14`) | Executar coleta piloto, coleta definitiva, monitoramento de recursos e validação automática. |
-| **Dependências Python** | `pandas>=2.2.0`, `numpy>=1.26.0`, `scipy>=1.13.0`, `psutil>=6.0.0`, `pytest>=8.0.0` ([requirements.txt](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/requirements.txt)) | Orquestração via `subprocess`, amostragem via `psutil`, validação tabular via `pandas` e suíte de testes via `pytest`. |
+| **Dependências Python** | `pandas>=2.2.0`, `numpy>=1.26.0`, `scipy>=1.13.0`, `psutil>=6.0.0`, `pytest>=8.0.0` ([requirements.txt](requirements.txt)) | Orquestração via `subprocess`, amostragem via `psutil`, validação tabular via `pandas` e suíte de testes via `pytest`. |
 | **Recursos de hardware** | CPU multi-core (mín. 4 núcleos lógicos recomendados), `>= 8 GiB` RAM, `>= 5 GiB` livres em disco | Alocar até `4.0 CPUs` e `2 GiB` de RAM por container sem estrangulamento severo do hospedeiro. |
 | **Portas de rede locais** | `127.0.0.1:5432` (PG17 Docker), `127.0.0.1:5433` (PG18 Docker); ou `55432`/`55433` (modo nativo) | Evitar conflito de portas entre as versões e com eventuais bancos locais pré-existentes. |
 | **Ferramenta de carga** | `pgbench` (nativo dentro de cada imagem oficial `postgres` ou dos binários portáteis) | Inicializar esquema TPC-B-like e gerar carga transacional controlada e determinística (`--random-seed`). |
@@ -49,7 +49,7 @@ Este documento consolida a preparação da infraestrutura, a seleção das ferra
 
 ## 4. Ambiente Preparado (Infraestrutura Docker e Paridade de Configuração)
 
-### 4.1 Especificação dos containers ([docker-compose.yml](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/docker-compose.yml))
+### 4.1 Especificação dos containers ([docker-compose.yml](docker/docker-compose.yml))
 
 1. **Tags explícitas e mesma base de SO (sem `latest`):**
    - **Tratamento A:** `postgres:17.12-bookworm` (`container_name: postgres_17`, porta `127.0.0.1:5432:5432`).
@@ -59,8 +59,8 @@ Este documento consolida a preparação da infraestrutura, a seleção das ferra
    - A partir do PostgreSQL 18, a imagem oficial alterou o `PGDATA` padrão para `/var/lib/postgresql/18/docker` e o ponto de montagem para `/var/lib/postgresql`. Por isso, `lab05_pg18_data` é montado em `/var/lib/postgresql`.
 3. **Limites equivalentes de recursos:**
    - Ambos os serviços recebem `cpus: 4.0`, `mem_limit: 2g` e `memswap_limit: 2g`.
-4. **Parâmetros baseline equivalentes ([postgresql-baseline.conf](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/postgresql-baseline.conf)):**
-   - Aplicados identicamente via flags `-c` nos dois containers e em paridade com `BASELINE_PG_CONF` de [executar_coleta.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/executar_coleta.py):
+4. **Parâmetros baseline equivalentes ([postgresql-baseline.conf](docker/postgresql-baseline.conf)):**
+   - Aplicados identicamente via flags `-c` nos dois containers e em paridade com `BASELINE_PG_CONF` de [executar_coleta.py](src/executar_coleta.py):
      - `max_connections = 100`
      - `shared_buffers = 256MB`
      - `work_mem = 4MB`
@@ -78,7 +78,7 @@ Este documento consolida a preparação da infraestrutura, a seleção das ferra
 
 ## 5. Definição das Informações Coletadas
 
-Todas as decisões em aberto listadas na Seção 11 de [planejamento_metodologico.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/planejamento_metodologico.md) ficam padronizadas conforme abaixo:
+Todas as decisões em aberto listadas na Seção 11 de [planejamento_metodologico.md](planejamento_metodologico.md) ficam padronizadas conforme abaixo:
 
 ### 5.1 Métricas principais e critério padronizado de TPS
 
@@ -104,7 +104,7 @@ Todas as decisões em aberto listadas na Seção 11 de [planejamento_metodologic
 
 ## 6. Parâmetros do Protocolo e Calibração para Coleta Piloto
 
-Para validar o pipeline de ponta a ponta em tempo hábil (~2 a 3 minutos no piloto) antes da coleta definitiva ($n = 30$ por versão), o script [coleta_piloto.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/coleta_piloto.py) adota os seguintes parâmetros iniciais calibrados:
+Para validar o pipeline de ponta a ponta em tempo hábil (~2 a 3 minutos no piloto) antes da coleta definitiva ($n = 30$ por versão), o script [coleta_piloto.py](src/coleta_piloto.py) adota os seguintes parâmetros iniciais calibrados:
 
 | Parâmetro | Valor no Piloto | Valor na Coleta Definitiva | Justificativa |
 | :--- | :---: | :---: | :--- |
@@ -155,7 +155,7 @@ lab05/
 
 ## 8. Procedimentos Éticos e Integridade Científica
 
-Em conformidade com a Seção 2 e a Seção 10 de [README.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/README.md) e com [contextualizacao_lab05_postgresql.md](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/contextualizacao_lab05_postgresql.md):
+Em conformidade com a Seção 2 e a Seção 10 de [README.md](README.md) e com [contextualizacao_lab05_postgresql.md](contextualizacao_lab05_postgresql.md):
 
 1. **Proibição de testes em sistemas de terceiros:** nenhuma carga ou teste de estresse é direcionado a servidores externos, APIs públicas ou instâncias de produção de terceiros. Toda execução ocorre exclusivamente em containers/processos locais controlados pela equipe (`127.0.0.1`).
 2. **Dados estritamente sintéticos (LGPD e privacidade):** o banco `pgbench_lab05` contém apenas tabelas sintéticas geradas pelo `pgbench -i` (`pgbench_accounts`, `pgbench_branches`, `pgbench_tellers`, `pgbench_history`). Não há coleta, armazenamento ou processamento de dados pessoais.
@@ -209,7 +209,7 @@ docker compose -f lab05/docker/docker-compose.yml down
 
 A coleta piloto foi executada com sucesso em **26/11/2026 (`02:06:05 UTC` a `02:09:26 UTC`)** utilizando `coleta_piloto.py --backend native` (binários portáteis oficiais `17.12` e `18.7`, já que o Docker Desktop não estava instalado na estação), gravando os artefatos isoladamente em `lab05/data/pilot/`.
 
-### 10.1 Verificação de consistência ([relatorio_validacao.json](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/pilot/processed/relatorio_validacao.json))
+### 10.1 Verificação de consistência ([relatorio_validacao.json](data/pilot/processed/relatorio_validacao.json))
 
 | Verificação | Resultado | Evidência observada no piloto |
 | :--- | :---: | :--- |
@@ -221,7 +221,7 @@ A coleta piloto foi executada com sucesso em **26/11/2026 (`02:06:05 UTC` a `02:
 | **Consistência cruzada TPS** | ✅ Aprovado | Diferença relativa máxima entre `tps` e `tx / duracao_real_s` de **`4,10%`**. |
 | **Auditoria `pg_settings`** | ✅ Aprovado | `380` parâmetros coletados no PG17 e `400` no PG18, confirmando `io_method = worker`, `io_workers = 3` e `data_checksums = on` ativos no PG18. |
 
-### 10.2 Achados operacionais observados no piloto ([benchmark_validado.csv](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/pilot/processed/benchmark_validado.csv))
+### 10.2 Achados operacionais observados no piloto ([benchmark_validado.csv](data/pilot/processed/benchmark_validado.csv))
 
 - **Hardware da estação piloto:** `Windows-11-10.0.26300-SP0` (`AMD64`), `6` núcleos físicos / `6` lógicos, `15,94 GiB` RAM, Python `3.14.7`, `psutil 7.2.2`.
 - **Comportamento observado:**
@@ -231,7 +231,7 @@ A coleta piloto foi executada com sucesso em **26/11/2026 (`02:06:05 UTC` a `02:
   1. Confirmar necessidade de amostra maior (`n = 30` repetições em 12 blocos ABBA) e fechamento rigoroso de processos em segundo plano (sincronização OneDrive, antivírus, indexadores) para reduzir oscilações de I/O de disco no hospedeiro.
   2. Preservar integralmente eventuais execuções atípicas em `raw/` e adotar medidas robustas (mediana/IQR) e sinalização não destrutiva de outliers na validação.
 
-> **Nota sobre Docker Desktop:** a infraestrutura em [docker-compose.yml](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/docker-compose.yml) permanece pronta e documentada para estações com Docker Desktop instalado (`--backend docker`); nesta estação específica, a execução utilizou o modo equivalente `--backend native` conforme previsto no plano.
+> **Nota sobre Docker Desktop:** a infraestrutura em [docker-compose.yml](docker/docker-compose.yml) permanece pronta e documentada para estações com Docker Desktop instalado (`--backend docker`); nesta estação específica, a execução utilizou o modo equivalente `--backend native` conforme previsto no plano.
 
 ---
 
@@ -239,11 +239,11 @@ A coleta piloto foi executada com sucesso em **26/11/2026 (`02:06:05 UTC` a `02:
 
 | Critério / Atividade da Issue `#64` | Status | Evidência / Artefato |
 | :--- | :---: | :--- |
-| Requisitos técnicos identificados | ✅ | Seção 2 deste documento + [requirements.txt](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/requirements.txt). |
-| Ambiente ou roteiro de coleta preparado | ✅ | [docker-compose.yml](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/docker-compose.yml), [postgresql-baseline.conf](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/docker/postgresql-baseline.conf) e Seções 4 e 9 deste documento. |
+| Requisitos técnicos identificados | ✅ | Seção 2 deste documento + [requirements.txt](requirements.txt). |
+| Ambiente ou roteiro de coleta preparado | ✅ | [docker-compose.yml](docker/docker-compose.yml), [postgresql-baseline.conf](docker/postgresql-baseline.conf) e Seções 4 e 9 deste documento. |
 | Ferramentas identificadas e justificadas | ✅ | Seção 3 (`Docker`, `pgbench`, `Python`, `docker stats`/`psutil`, `pandas`, `pytest`, `Git/GitHub`). |
 | Métricas de coleta definidas | ✅ | Seção 5 (dicionário completo, escalas e padronização de `tps` = *without initial connection time*). |
-| Scripts ou procedimentos iniciais implementados | ✅ | [coleta_piloto.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/coleta_piloto.py) e [test_coleta_piloto.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/tests/test_coleta_piloto.py), reutilizando [executar_coleta.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/executar_coleta.py) e [validar_dados.py](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/src/validar_dados.py). |
+| Scripts ou procedimentos iniciais implementados | ✅ | [coleta_piloto.py](src/coleta_piloto.py) e [test_coleta_piloto.py](tests/test_coleta_piloto.py), reutilizando [executar_coleta.py](src/executar_coleta.py) e [validar_dados.py](src/validar_dados.py). |
 | Armazenamento e versionamento estabelecidos | ✅ | Seção 7 (isolamento `pilot` × `raw` × `processed`, imutabilidade, flags IQR e Git). |
 | Procedimentos éticos documentados | ✅ | Seção 8 (ambiente 100% local, dados sintéticos, credenciais fictícias, integridade científica). |
-| Coleta piloto executada e dados iniciais validados | ✅ | `12` execuções (`8` medidas + `4` warm-ups) em `lab05/data/pilot/` validadas com `"aprovado": true` em [relatorio_validacao.json](file:///c:/Users/kayqu/OneDrive/Documentos/GitHub/pmg-es-2025-2-ti4-3126100-conttarecontabilidade/LabExperimentacao/lab05/data/pilot/processed/relatorio_validacao.json) (Seção 10). |
+| Coleta piloto executada e dados iniciais validados | ✅ | `12` execuções (`8` medidas + `4` warm-ups) em `lab05/data/pilot/` validadas com `"aprovado": true` em [relatorio_validacao.json](data/pilot/processed/relatorio_validacao.json) (Seção 10). |
