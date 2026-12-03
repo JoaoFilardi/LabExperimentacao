@@ -18,7 +18,7 @@ Todos os conjuntos de dados brutos, logs do `pgbench`, metadados de ambiente/con
 
 ## 2. Adaptação Transparente do Ambiente de Execução (Independência da Issue `#64`)
 
-Conforme registrado em `contextualizacao_lab05_postgresql.md`, a estratégia original previa o uso do **Docker Desktop** (cuja configuração pertence à Issue `#64`, atribuída a outro integrante e ainda pendente no momento desta execução). Além disso, na estação de trabalho utilizada nesta execução, o Docker Desktop e o WSL2 não estavam instalados.
+Conforme registrado em `contextualizacao_lab05_postgresql.md`, a estratégia original previa o uso do **Docker Desktop** (cuja infraestrutura e coleta piloto pertencem à Issue `#64`, atribuída a outro integrante e ainda pendente no momento desta execução definitiva; posteriormente entregue e integrada ao repositório com `docker/docker-compose.yml`, `planejamento_coleta_ambiente.md` e `src/coleta_piloto.py`). Além disso, na estação de trabalho utilizada nesta execução, o Docker Desktop e o WSL2 não estavam instalados.
 
 Para cumprir integralmente a Issue `#66` com **evidências 100% reais (sem qualquer simulação)** e **sem interferir nos arquivos ou escopo da Issue `#64`**, adotaram-se duas decisões técnicas documentadas:
 
@@ -29,7 +29,7 @@ Para cumprir integralmente a Issue `#66` com **evidências 100% reais (sem qualq
    - As duas instâncias utilizaram portas exclusivas (`55432` para PG17 e `55433` para PG18), parâmetros padronizados de `postgresql.conf` e **execução estritamente sequencial** (apenas uma instância PostgreSQL ativa por vez).
    - O monitoramento de CPU (%) e memória RAM (MiB) foi realizado em paralelo a cada execução de `pgbench` sobre toda a árvore de processos da instância (`postmaster` + processos *workers*/*backends* filhos) via `psutil` em intervalos de `1,0 s`, gerando série temporal equivalente ao `docker stats`.
 2. **Compatibilidade preservada com Docker (`--backend docker`):**
-   - O script [executar_coleta.py](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/src/executar_coleta.py) implementa suporte nativo a ambos os modos (`--backend native` e `--backend docker`), permitindo reexecução imediata sobre os containers da Issue `#64` caso a equipe deseje comparar os resultados em ambiente containerizado.
+   - O script [executar_coleta.py](src/executar_coleta.py) implementa suporte nativo a ambos os modos (`--backend native` e `--backend docker`), permitindo reexecução imediata sobre os containers definidos na Issue `#64` ([docker-compose.yml](docker/docker-compose.yml)) caso a equipe deseje comparar os resultados em ambiente containerizado.
 
 > **Nota para a Issue `#67` (revisão metodológica):** essa adaptação elimina o *overhead* de virtualização do WSL2/Docker Desktop no Windows, mas deve ser refletida na atualização das ameaças à validade e na descrição do ambiente final.
 
@@ -39,7 +39,7 @@ Para cumprir integralmente a Issue `#66` com **evidências 100% reais (sem qualq
 
 ### 3.1 Hardware e software do hospedeiro
 
-*Fonte:* [metadata_ambiente.json](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/data/raw/metadata_ambiente.json)
+*Fonte:* [metadata_ambiente.json](data/raw/metadata_ambiente.json)
 
 | Item | Valor registrado |
 | :--- | :--- |
@@ -68,7 +68,7 @@ Para cumprir integralmente a Issue `#66` com **evidências 100% reais (sem qualq
 
 ## 4. Auditoria de Equivalência de Configurações (`pg_settings`)
 
-Antes das medições, o script coletou todos os parâmetros efetivos de ambas as instâncias (`380` parâmetros no PG17.12 e `400` no PG18.7), registrados integralmente em [metadata_ambiente.json](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/data/raw/metadata_ambiente.json).
+Antes das medições, o script coletou todos os parâmetros efetivos de ambas as instâncias (`380` parâmetros no PG17.12 e `400` no PG18.7), registrados integralmente em [metadata_ambiente.json](data/raw/metadata_ambiente.json).
 
 Todos os parâmetros explícitos de *baseline* permaneceram idênticos entre as versões. A auditoria identificou diferenças **nativas de arquitetura/padrões da versão 18** que fazem parte do comportamento *out-of-the-box* da atualização PG17 → PG18 e são cruciais para a interpretação na Sprint 2/3:
 
@@ -141,7 +141,7 @@ lab05/
 
 ## 6. Resultados da Validação dos Dados
 
-A validação foi executada via [validar_dados.py](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/src/validar_dados.py), produzindo [relatorio_validacao.json](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/data/processed/relatorio_validacao.json):
+A validação foi executada via [validar_dados.py](src/validar_dados.py), produzindo [relatorio_validacao.json](data/processed/relatorio_validacao.json):
 
 | Verificação | Resultado | Evidência |
 | :--- | :---: | :--- |
@@ -153,7 +153,7 @@ A validação foi executada via [validar_dados.py](file:///c:/Users/joaov/OneDri
 | **Restrições de domínio e escala** | ✅ Aprovado | Todas as 9 checagens de positividade, intervalo `[0, 100%]`, `pico >= média` e amostras mínimas passaram. |
 | **Consistência cruzada `TPS × (tx/duração)`** | ✅ Aprovado | Diferença relativa máxima de **`5,00%`** (dentro da tolerância de `20%`, compatível com `initial connection time`). |
 | **Consistência cruzada com série temporal** | ✅ Aprovado | Todas as `60` execuções vinculadas às `459` amostras com médias idênticas (`diff < 0,15`). |
-| **Testes automatizados (`pytest`)** | ✅ Aprovado | `6 passed in 1.61s` ([test_validacao_dados.py](file:///c:/Users/joaov/OneDrive/%C3%81rea%20de%20Trabalho/LabExperimentacao/lab05/tests/test_validacao_dados.py)). |
+| **Testes automatizados (`pytest`)** | ✅ Aprovado | `6 passed` na suíte de coleta/validação ([test_validacao_dados.py](tests/test_validacao_dados.py)); suíte completa do `lab05` aprovada (`python -m pytest lab05/tests -v`). |
 
 ### 6.1 Resumo de sanidade dos dados validados (pré-análise)
 
@@ -194,21 +194,23 @@ Após esses dois ajustes, a coleta definitiva de 72 execuções transcorreu inte
 
 ## 8. Como Reproduzir e Validar
 
+*(Executar a partir da raiz do repositório `LabExperimentacao/`.)*
+
 ```powershell
 # 1. Instalar dependências (caso necessário)
 pip install -r lab05/requirements.txt
 
 # 2. (Opcional) Reexecutar coleta completa no modo nativo ou Docker
-$env:PYTHONPATH="."
 python lab05/src/executar_coleta.py --backend native --repetitions 30 --block-size 5
-# ou, quando os containers da Issue #64 estiverem ativos:
+# ou, quando os containers da Issue #64 estiverem ativos (docker compose -f lab05/docker/docker-compose.yml up -d):
 # python lab05/src/executar_coleta.py --backend docker --container-pg17 postgres_17 --container-pg18 postgres_18
 
 # 3. Executar validação e regenerar datasets tratados
 python lab05/src/validar_dados.py
 
-# 4. Rodar suíte de testes automatizados
-pytest lab05/tests/test_validacao_dados.py -v
+# 4. Rodar testes automatizados de validação e suíte completa do LAB05
+python -m pytest lab05/tests/test_validacao_dados.py -v
+python -m pytest lab05/tests -v
 ```
 
 ---
@@ -230,3 +232,12 @@ pytest lab05/tests/test_validacao_dados.py -v
 
 - **Para a Issue `#68` (Análise estatística):** consumir diretamente `lab05/data/processed/benchmark_validado.csv` (60 observações pareadas por semente / balanceadas por bloco ABBA) e `lab05/data/processed/resource_timeseries_validado.csv` (459 amostras para os gráficos temporais da Seção 7.3 de `planejamento_analise_estatistica.md`).
 - **Para a Issue `#67` (Revisão de metodologia e ameaças à validade):** incorporar o achado técnico da auditoria `pg_settings` (`data_checksums = on`, `io_method = worker`, `io_workers = 3` ativos por padrão no PG18) e registrar a execução nativa com binários oficiais portáteis.
+
+---
+
+## 11. Revisão Técnica na Sprint 3 (Issue `#71`)
+
+Na preparação do documento e apresentação final (`02/12/2026`), realizou-se auditoria cruzada entre os dados brutos (`benchmark_raw.csv`, `resource_timeseries_raw.csv`, `metadata_ambiente.json`, `72` arquivos em `data/raw/logs_pgbench/`), os dados validados (`data/processed/`) e os resultados estatísticos e de impacto (`results/`). Confirmou-se:
+- Correspondência exata entre as `72` execuções (`60` válidas + `12` warm-ups), `1.657.378` transações processadas (`836.780` PG17 + `820.598` PG18), `0` falhas e `459` amostras validadas.
+- Integração concluída da infraestrutura da Issue `#64` (`docker/docker-compose.yml`, `docker/postgresql-baseline.conf`, `src/coleta_piloto.py` e `data/pilot/`) e atualização dos links locais para caminhos relativos portáveis.
+- Execução aprovada de toda a suíte de testes automatizados (`python -m pytest lab05/tests -v`).

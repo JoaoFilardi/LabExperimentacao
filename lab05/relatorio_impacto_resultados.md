@@ -6,11 +6,11 @@
 **Sprint:** 3 (`LAB05S03`)  
 **Data:** 02/12/2026  
 **Documentos e artefatos de base:**  
-- [analise_estatistica.md](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/analise_estatistica.md) *(Issue `#68`)*  
-- [metodologia_e_ameacas_validade.md](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/metodologia_e_ameacas_validade.md) *(Issue `#67`)*  
-- [execucao_validacao_coleta.md](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/execucao_validacao_coleta.md) *(Issue `#66`)*  
-- [planejamento_analise_estatistica.md](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/planejamento_analise_estatistica.md) *(Issue `#65`)*  
-- [impacto_resultados.py](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/src/impacto_resultados.py) · [estimativas_impacto_cenarios.csv](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/estimativas_impacto_cenarios.csv) · [resumo_impacto_resultados.json](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/resumo_impacto_resultados.json)
+- [analise_estatistica.md](analise_estatistica.md) *(Issue `#68`)*  
+- [metodologia_e_ameacas_validade.md](metodologia_e_ameacas_validade.md) *(Issue `#67`)*  
+- [execucao_validacao_coleta.md](execucao_validacao_coleta.md) *(Issue `#66`)*  
+- [planejamento_analise_estatistica.md](planejamento_analise_estatistica.md) *(Issue `#65`)*  
+- [impacto_resultados.py](src/impacto_resultados.py) · [estimativas_impacto_cenarios.csv](results/estimativas_impacto_cenarios.csv) · [resumo_impacto_resultados.json](results/resumo_impacto_resultados.json)
 
 ---
 
@@ -27,7 +27,7 @@ A tabela abaixo resume os resultados inferenciais obtidos na Issue `#68` ($\alph
 | **RQ3** | **CPU multi-core (`%`)** | `489,18%` | `493,97%` | `+4,79 pp` (`[-3,33; +12,91]`) | **`+0,98%`** | Mann-Whitney (`p = 0,1087`) | **Não** | `r = +0,2422` *(pequeno)* |
 | **RQ4** | **Memória RSS média (`MiB`)** | `496,58` | `536,93` | `+40,35 MiB` (`[+32,15; +48,55]`) | **`+8,13%`** | Mann-Whitney (`p = 1,10e-8`) | **Sim** | `r = +0,8600` *(grande)* |
 
-Além das quatro métricas primárias, a inspeção cruzada dos dados validados ([benchmark_validado.csv](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/data/processed/benchmark_validado.csv), [resource_timeseries_validado.csv](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/data/processed/resource_timeseries_validado.csv) e [metadata_ambiente.json](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/data/raw/metadata_ambiente.json)) revelou três indicadores operacionais complementares que explicam fisicamente os números acima:
+Além das quatro métricas primárias, a inspeção cruzada dos dados validados ([benchmark_validado.csv](data/processed/benchmark_validado.csv), [resource_timeseries_validado.csv](data/processed/resource_timeseries_validado.csv) e [metadata_ambiente.json](data/raw/metadata_ambiente.json)) revelou três indicadores operacionais complementares que explicam fisicamente os números acima:
 
 1. **Pico máximo de memória RAM (`memoria_pico_mib`):** subiu de `637,63 MiB` (média dos picos) e `656,50 MiB` (máximo absoluto) no PG17 para **`678,49 MiB`** (média dos picos) e **`727,06 MiB`** (máximo absoluto) no PG18 — um salto de **`+70,56 MiB`** no pior caso observado.
 2. **Contagem de processos ativos (`num_processos_pg`):** passou da mediana de **`14` processos** no PG17 (`média = 14,03`) para **`17` processos** no PG18 (`média = 17,04`) — exatamente **`+3` processos extras**, correspondendo aos novos processos *background workers* do subsistema de I/O Assíncrono (`io_method = worker`, `io_workers = 3`).
@@ -70,7 +70,7 @@ Para dimensionar por que pequenas mudanças de comportamento *out-of-the-box* en
 
 ## 4. Estimativas Parametrizadas de Impacto para Empresas e Usuários
 
-Todas as estimativas desta seção foram calculadas de forma determinística pelo script [impacto_resultados.py](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/src/impacto_resultados.py) e exportadas em [estimativas_impacto_cenarios.csv](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/estimativas_impacto_cenarios.csv). **Toda projeção abaixo é condicional às premissas explicitadas** (ver limites na Seção 7).
+Todas as estimativas desta seção foram calculadas de forma determinística pelo script [impacto_resultados.py](src/impacto_resultados.py) e exportadas em [estimativas_impacto_cenarios.csv](results/estimativas_impacto_cenarios.csv). **Toda projeção abaixo é condicional às premissas explicitadas** (ver limites na Seção 7).
 
 ### 4.1 Impacto em Estabilidade de Containers e Limites de Memória (`OOMKill`)
 
@@ -134,22 +134,22 @@ Para traduzir métricas de milissegundos, TPS e mebibytes para gestores, desenvo
 Quatro novas visualizações foram geradas programaticamente em `lab05/results/graficos/` (mantendo a paleta acessível Okabe-Ito e os critérios de qualidade gráfica definidos na Sprint 1):
 
 ### 6.1 Significância Estatística vs. Relevância Prática e Risco de `OOMKill`
-Arquivo: [07_significancia_estatistica_vs_pratica.png](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/graficos/07_significancia_estatistica_vs_pratica.png)
+Arquivo: [07_significancia_estatistica_vs_pratica.png](results/graficos/07_significancia_estatistica_vs_pratica.png)
 - **Painel A:** contrasta visualmente as variações percentuais das 4 métricas frente à faixa sutil de `±2%`, destacando como a elevação de memória (`+8,13%`) se separa das variações discretas de TPS (`-1,70%`), latência (`+1,74%`) e CPU não significativa (`+0,98%`).
 - **Painel B:** demonstra o efeito prático do pico máximo de RAM em containers de `700 MiB` (`93,8%` no PG17 → **`103,9%` no PG18**, ultrapassando a linha de `OOMKill`) versus containers de `1.024 MiB` (`64,1%` → `71,0%`).
 
 ### 6.2 Projeção de Memória e Custo Equivalente por Porte de Frota
-Arquivo: [08_impacto_memoria_escala_instancias.png](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/graficos/08_impacto_memoria_escala_instancias.png)
+Arquivo: [08_impacto_memoria_escala_instancias.png](results/graficos/08_impacto_memoria_escala_instancias.png)
 - **Painel A:** exibe o acúmulo de memória residente adicional (com barras de erro do IC 95%) e de processos `io_workers` de `1` até `1.000` instâncias (`+39,40 GiB` e `+3.000 workers`).
 - **Painel B:** traduz essa memória adicional em custo anual equivalente nas famílias AWS RDS `db.t4g` (`US$ 5.556/ano` em 1.000 instâncias) e `db.m6i` (`US$ 7.679/ano`).
 
 ### 6.3 Perspectiva Humana da Latência e Vazão por Regime de Carga
-Arquivo: [09_impacto_vazao_latencia_cenarios.png](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/graficos/09_impacto_vazao_latencia_cenarios.png)
+Arquivo: [09_impacto_vazao_latencia_cenarios.png](results/graficos/09_impacto_vazao_latencia_cenarios.png)
 - **Painel A (escala logarítmica):** posiciona os `+0,0493 ms` (`49,3 µs`) ao lado de uma transação SQL (`2,86 ms`), uma API REST típica (`50 ms`), o limiar de instantaneidade de Jakob Nielsen (`100 ms`) e um piscar de olhos (`150 ms`).
 - **Painel B:** compara as transações entregues por hora a `10%`, `30%`, `70%` (`0 perda`) e `100%` de saturação (`-172,3 mil tx/h`).
 
 ### 6.4 Alcance Global do PostgreSQL em Fontes Públicas
-Arquivo: [10_alcance_global_postgresql_fontes.png](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/graficos/10_alcance_global_postgresql_fontes.png)
+Arquivo: [10_alcance_global_postgresql_fontes.png](results/graficos/10_alcance_global_postgresql_fontes.png)
 - **Painel A:** consolida a liderança do PostgreSQL no *Stack Overflow Survey* (`57,9%` em 2026) e a adoção corporativa reportada pela Datadog (`60%` das organizações em produção; `65%` em nuvem gerenciada).
 - **Painel B:** documenta o salto real medido na API do Docker Hub entre `25/11/2026` (`12,73 bi`) e `02/12/2026` (`12,90 bi`), comprovando `+170,46 milhões` de pulls em apenas uma semana.
 
@@ -157,7 +157,7 @@ Arquivo: [10_alcance_global_postgresql_fontes.png](file:///c:/Users/fofam/OneDri
 
 ## 7. Limitações das Estimativas e Prevenção de Generalizações Indevidas
 
-Em alinhamento estrito com as ameaças à validade externa e de construto mapeadas em [metodologia_e_ameacas_validade.md](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/metodologia_e_ameacas_validade.md), delimita-se explicitamente o que os dados sustentam e o que **não** pode ser afirmado:
+Em alinhamento estrito com as ameaças à validade externa e de construto mapeadas em [metodologia_e_ameacas_validade.md](metodologia_e_ameacas_validade.md), delimita-se explicitamente o que os dados sustentam e o que **não** pode ser afirmado:
 
 ### 7.1 Limitações metodológicas das estimativas de impacto
 
@@ -200,7 +200,7 @@ python -m pytest lab05/tests -v
 | :--- | :---: | :--- |
 | **Resultados práticos identificados** | ✅ | Seção 2 (matriz completa separando significância estatística de relevância prática para RQ1–RQ4 + `data_checksums` e `io_workers`). |
 | **Fontes públicas documentadas** | ✅ | Seção 3 (Stack Overflow Survey 2025/2026, Datadog *State of Postgres*, DB-Engines, API oficial Docker Hub com coleta em 2 datas, casos OpenAI/GitLab, preços AWS RDS e NN/g Jakob Nielsen — todos com links e datas de acesso). |
-| **Estimativa de impacto elaborada, quando possível** | ✅ | Seção 4 e [estimativas_impacto_cenarios.csv](file:///c:/Users/fofam/OneDrive/Documentos/Faculdade/LabExperimentacao/lab05/results/estimativas_impacto_cenarios.csv) (risco de `OOMKill` em containers, escala de `1` a `1.000` instâncias com IC 95% e regimes de carga de `10%` a `100%`). |
+| **Estimativa de impacto elaborada, quando possível** | ✅ | Seção 4 e [estimativas_impacto_cenarios.csv](results/estimativas_impacto_cenarios.csv) (risco de `OOMKill` em containers, escala de `1` a `1.000` instâncias com IC 95% e regimes de carga de `10%` a `100%`). |
 | **Visualizações do impacto produzidas** | ✅ | Seção 6 e gráficos `07` a `10` em `lab05/results/graficos/`. |
 | **Limitações das estimativas identificadas** | ✅ | Seção 7.1 (5 limitações técnicas detalhadas: banco em memória vs AIO em disco, Windows vs `io_uring`, degraus de nuvem, carga TPC-B e `data_checksums` prévio) + Seção 7.2 (quadro do que não se pode generalizar). |
 | **Relação entre resultados técnicos e impacto real demonstrada** | ✅ | Seções 2, 4 e 5 (tradução direta de `ms`, `TPS`, `MiB`, `num_processos_pg` e `pg_settings` em decisões reais de arquitetura, migração `pg_upgrade`, dimensionamento de containers e percepção do usuário). |
