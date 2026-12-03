@@ -23,6 +23,7 @@ Este documento organiza todos os scripts, infraestrutura, conjuntos de dados, lo
 | [metodologia_e_ameacas_validade.md](metodologia_e_ameacas_validade.md) | S02 / `#67` | Revisão metodológica pós-execução, 7 categorias definitivas e 4 domínios de ameaças. |
 | [analise_estatistica.md](analise_estatistica.md) | S02 / `#68` | Estatística descritiva, testes inferenciais, sensibilidade, correlações e gráficos `01`–`06`. |
 | [relatorio_impacto_resultados.md](relatorio_impacto_resultados.md) | S03 / `#69` | Significância vs. relevância prática, fontes públicas, cenários de frota/OOMKill e gráficos `07`–`10`. |
+| [documentacao_metodologica_consolidada.md](documentacao_metodologica_consolidada.md) | S03 / `#70` | Consolidação metodológica S01–S03, 7 categorias definitivas, conceitos teóricos, conclusões e limitações. |
 | [documento_final.md](documento_final.md) | S03 / `#71` | **Documento final consolidado** cobrindo todos os requisitos de entrega do LAB05. |
 | [apresentacao_resultados.md](apresentacao_resultados.md) | S03 / `#71` | **Roteiro cronometrado da apresentação (10 min)** com slides, falas e Q&A da banca. |
 | [evidencias_e_demonstracao.md](evidencias_e_demonstracao.md) | S03 / `#71` | **Este catálogo** de organização técnica, evidências e demonstração verificada. |
@@ -43,6 +44,7 @@ Este documento organiza todos os scripts, infraestrutura, conjuntos de dados, lo
 | [tests/test_validacao_dados.py](tests/test_validacao_dados.py) | `6` testes de parsing do `pgbench`, ABBA, `pg_settings` e validação integral do dataset real. |
 | [tests/test_analise_estatistica.py](tests/test_analise_estatistica.py) | `3` testes de tamanho do efeito, seleção automática de testes e execução sobre dados reais. |
 | [tests/test_impacto_resultados.py](tests/test_impacto_resultados.py) | `2` testes de consistência dos indicadores públicos e cálculos de cenários/gráficos. |
+| [tests/test_documentacao_consolidada.py](tests/test_documentacao_consolidada.py) | `3` testes de cobertura das seções, links relativos e correspondência numérica da consolidação metodológica (`#70`). |
 | [tests/test_consistencia_entrega.py](tests/test_consistencia_entrega.py) | Auditoria automatizada da entrega final (`#71`): presença de todos os artefatos, ausência de links locais quebrados e correspondência numérica com os JSONs versionados. |
 
 ### 1.3 Conjuntos de Dados, Logs Brutos e Resultados Versionados

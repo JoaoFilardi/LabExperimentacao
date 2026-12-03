@@ -118,8 +118,8 @@ Em arquiteturas modernas baseadas em containers (onde o Docker Hub registra ~`24
 Para traduzir métricas de milissegundos, TPS e mebibytes para gestores, desenvolvedores e usuários não especialistas:
 
 1. **O que significam `+0,0493 ms` (`49,3 microssegundos`) de latência para uma pessoa?**
-   - Um piscar de olhos humano leva cerca de **`150 ms`** (`150.000 µs`). O acréscimo médio medido no PostgreSQL 18 corresponde a **`1 / 3.045` de um único piscar de olhos**.
-   - Segundo o referencial clássico de Jakob Nielsen (NN/g), o cérebro humano percebe qualquer resposta abaixo de **`100 ms`** como **completamente instantânea**. O acréscimo de `0,0493 ms` consome apenas **`0,049%` desse orçamento**: uma tela precisaria disparar **`2.030` transações SQL em fila estritamente sequencial** em um único clique para acumular `100 ms` de diferença!
+   - Um piscar de olhos humano leva cerca de **`150 ms`** (`150.000 µs`). O acréscimo médio medido no PostgreSQL 18 (`+0,0493 ms`) corresponde a **`1 / 3.043` de um único piscar de olhos**.
+   - Segundo o referencial clássico de Jakob Nielsen (NN/g), o cérebro humano percebe qualquer resposta abaixo de **`100 ms`** como **completamente instantânea**. O acréscimo de `0,0493 ms` consome apenas **`0,049%` desse orçamento**: uma tela precisaria disparar **`2.028` transações SQL em fila estritamente sequencial** em um único clique para acumular `100 ms` de diferença!
 2. **O que significam `+40,35 MiB` por instância em termos de infraestrutura real?**
    - Em **1 servidor isolado** de `8 GiB` de RAM, `+40,35 MiB` representam apenas **`0,49%` da memória total** — menos do que uma única aba aberta de navegador moderno.
    - Porém, em uma empresa de médio porte com **50 containers PostgreSQL** (um por microsserviço), os `+40,35 MiB` somam **`+1,97 GiB` de RAM** — o equivalente exato a **1 servidor `db.t4g.small` (`2 GiB`) inteiro** dedicado apenas a sustentar os novos processos `io_workers` e estruturas de memória do PG18.
@@ -188,7 +188,7 @@ Em alinhamento estrito com as ameaças à validade externa e de construto mapead
 # A partir da raiz do repositório:
 python lab05/src/impacto_resultados.py
 
-# Executar toda a suíte de testes automatizados do LAB05 (15 testes):
+# Executar toda a suíte de testes automatizados do LAB05 (21 testes):
 python -m pytest lab05/tests -v
 ```
 
